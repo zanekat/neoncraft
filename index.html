@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeonCraft — Выживание 1.8.8</title>
+<style>
+:root{--bg:#0d1015;--card:#151a22;--border:#232b38;--green:#10b981;--red:#ef4444;--gold:#f59e0b;--cyan:#06b6d4;--purple:#a855f7;--text:#f1f5f9;--muted:#94a3b8}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+body{background:var(--bg);color:var(--text);line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:20px}
+header{padding:45px 15px 30px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;align-items:center;text-align:center}
+.tag{background:rgba(16,185,129,.12);color:var(--green);border:1px solid rgba(16,185,129,.3);padding:4px 12px;border-radius:6px;font-size:.78rem;font-weight:800;letter-spacing:1.2px;margin-bottom:12px}
+.logo{font-size:2.7rem;font-weight:900;letter-spacing:-0.5px;color:#fff}
+.logo span{color:var(--green)}
+.sub{color:var(--muted);font-size:1rem;margin-top:6px;max-width:500px}
+.status{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);padding:8px 16px;border-radius:8px;margin-top:18px;font-size:.88rem;font-weight:700;color:#cbd5e1}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.dot.on{background:var(--green);box-shadow:0 0 8px var(--green)}
+.dot.off{background:var(--red)}
+h2{font-size:1.45rem;margin:40px 0 16px;color:#fff;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+h2 span{color:var(--green)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px}
+.bio p{margin-bottom:12px;color:#cbd5e1;font-size:.95rem}
+.founder{margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.9rem}
+.founder strong{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;transition:.15s}
+.item:hover{border-color:var(--green);transform:translateY(-3px)}
+.item.pulse{border-top:3px solid var(--green)}
+.item.neon{border-top:3px solid var(--cyan)}
+.item.volt{border-top:3px solid var(--purple)}
+.item.plasma{border-top:3px solid var(--gold)}
+.title{font-size:1.25rem;font-weight:900;text-transform:uppercase;color:var(--green)}
+.item.neon .title{color:var(--cyan)}
+.item.volt .title{color:var(--purple)}
+.item.plasma .title{color:var(--gold)}
+.price{font-size:1.55rem;font-weight:900;margin:6px 0 14px;color:#fff}
+ul{list-style:none;margin-bottom:20px;color:var(--muted);font-size:.88rem}
+li{margin-bottom:7px;padding-left:14px;position:relative}
+li::before{content:'—';position:absolute;left:0;color:var(--green);font-weight:700}
+.item.neon li::before{color:var(--cyan)}
+.item.volt li::before{color:var(--purple)}
+.item.plasma li::before{color:var(--gold)}
+.btn{display:block;width:100%;padding:11px;border:none;border-radius:8px;font-size:.9rem;font-weight:700;cursor:pointer;text-align:center;color:#0d1015;background:var(--green)}
+.item.neon .btn{background:var(--cyan)}
+.item.volt .btn{background:var(--purple);color:#fff}
+.item.plasma .btn{background:var(--gold)}
+footer{margin-top:55px;padding:30px 20px;background:#090b0f;border-top:1px solid var(--border);text-align:center}
+.ipbox{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;background:var(--card);border:1px solid var(--border);padding:12px 20px;border-radius:10px;margin:12px 0}
+.iptext{font-size:1.15rem;font-weight:700;color:#fff}
+.ver{background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.4);color:var(--gold);padding:3px 10px;border-radius:6px;font-size:.85rem;font-weight:700}
+.copy{background:var(--green);color:#0d1015;border:none;padding:9px 16px;border-radius:7px;font-weight:700;cursor:pointer;font-size:.88rem}
+.foot{color:var(--muted);font-size:.82rem;margin-top:14px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);align-items:center;justify-content:center;padding:20px;z-index:99}
+.mbox{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;max-width:370px;width:100%;text-align:center}
+input{width:100%;padding:11px;margin:14px 0;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:#fff;font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="tag">MINECRAFT JAVA 1.8.8</div>
+<div class="logo">NEON<span>CRAFT</span></div>
+<div class="sub">Классическое выживание без грифа, с аукционом, приватами и адекватным комьюнити.</div>
+<div class="status">
+<span class="dot" id="sdot"></span>
+<span>IP: mc.neoncraft.cloud-ip.cc</span>
+<span>•</span>
+<span id="online">Загрузка онлайна...</span>
+</div>
+</header>
+<section>
+<h2>О <span>проекте</span></h2>
+<div class="card bio">
+<p>Проект <strong>NeonCraft</strong> запущен <strong>12 декабря 2026 года</strong>. Мы сделали сервер для тех, кто соскучился по старому доброму <strong>1.8.8</strong> без лишних модов, лагов и постоянных вайпов.</p>
+<p>Здесь всё просто: заходишь с ПК или телефона, строишь дом, сам ставишь приват топориком, торгуешь вещами на аукционе <strong>/ah</strong> и меняешь скин через <strong>/skin</strong>.</p>
+<div class="founder">
+<span>Создатель сервера: <strong>zabarazen</strong></span>
+<span style="color:var(--muted)">Запуск: 12.12.2026</span>
+</div>
+</div>
+</section>
+<section>
+<h2>Привилегии <span>сервера</span></h2>
+<div class="grid">
+<div class="item pulse">
+<div><div class="title">Pulse</div><div class="price">39 ₽</div>
+<ul><li>Префикс <strong>[Pulse]</strong> в чате и Tab</li><li>Доступно до <strong>6 приватов</strong></li><li>Пополнить голод: <strong>/feed</strong></li><li>Виртуальный верстак: <strong>/craft</strong></li></ul></div>
+<button class="btn" onclick="openM('Pulse — 39 ₽')">Купить Pulse</button>
+</div>
+<div class="item neon">
+<div><div class="title">Neon</div><div class="price">79 ₽</div>
+<ul><li>Префикс <strong>[Neon]</strong> в чате и Tab</li><li>Доступно до <strong>8 приватов</strong></li><li>Восстановить здоровье: <strong>/heal</strong></li><li>Эндер-сундук везде: <strong>/ec</strong></li></ul></div>
+<button class="btn" onclick="openM('Neon — 79 ₽')">Купить Neon</button>
+</div>
+<div class="item volt">
+<div><div class="title">Volt</div><div class="price">129 ₽</div>
+<ul><li>Префикс <strong>[Volt]</strong> в чате и Tab</li><li>Доступно до <strong>10 приватов</strong></li><li>Починка предметов: <strong>/repair</strong></li><li>Все команды <strong>Neon</strong></li></ul></div>
+<button class="btn" onclick="openM('Volt — 129 ₽')">Купить Volt</button>
+</div>
+<div class="item plasma">
+<div><div class="title">Plasma</div><div class="price">199 ₽</div>
+<ul><li>Префикс <strong>[Plasma]</strong> в чате и Tab</li><li>Доступно до <strong>15 приватов</strong></li><li>Режим полёта <strong>/fly</strong> в мире</li><li>Сохранение вещей после смерти</li></ul></div>
+<button class="btn" onclick="openM('Plasma — 199 ₽')">Купить Plasma</button>
+</div>
+</div>
+</section>
+</div>
+<footer>
+<div style="font-weight:700;color:#fff;font-size:.95rem">Адрес для входа в игру:</div>
+<div class="ipbox">
+<span class="iptext">mc.neoncraft.cloud-ip.cc</span>
+<span class="ver">1.8.8</span>
+<button class="copy" onclick="copyIP()">Скопировать IP</button>
+</div>
+<div class="foot">NeonCraft © 2026 • Основатель: zabarazen</div>
+</footer>
+<div class="modal" id="mod">
+<div class="mbox">
+<h3 id="mtitle" style="color:#fff">Покупка</h3>
+<p style="color:var(--muted);font-size:.88rem;margin-top:6px">Укажи свой игровой ник:</p>
+<input type="text" id="nick" placeholder="Ник на сервере...">
+<button class="btn" style="margin-bottom:8px" onclick="sendD()">Продолжить</button>
+<button class="btn" style="background:#232b38;color:#fff" onclick="closeM()">Закрыть</button>
+</div>
+</div>
+<script>
+function copyIP(){navigator.clipboard.writeText('mc.neoncraft.cloud-ip.cc');alert('IP скопирован: mc.neoncraft.cloud-ip.cc')}
+function openM(t){document.getElementById('mtitle').innerText=t;document.getElementById('mod').style.display='flex'}
+function closeM(){document.getElementById('mod').style.display='none'}
+function sendD(){const n=document.getElementById('nick').value.trim();if(!n)return alert('Введи ник!');alert('Заявка для '+n+' принята. Напиши zabarazen для выдачи доната.');closeM()}
+
+fetch('https://mcsrvstat.us')
+.then(r=>r.json())
+.then(d=>{
+const dot=document.getElementById('sdot');
+const txt=document.getElementById('online');
+if(d.online){
+dot.classList.add('on');
+txt.innerText='Онлайн: '+d.players.online+' / '+d.players.max;
+}else{
+dot.classList.add('off');
+txt.innerText='Сервер офлайн';
+}
+})
+.catch(()=>{document.getElementById('online').innerText='Версия 1.8.8'});
+</script>
+</body>
+</html>
